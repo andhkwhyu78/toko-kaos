@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pembayaran</h2>
+<form class="panel narrow" method="post">
+  <p>Pesanan #{{ order.id }} · dikirim ke {{ order.recipient }}, {{ order.city }} via {{ order.courier }}</p>
+  <div class="methods">
+    {% for k, v in methods.items() %}
+    <label class="method"><input type="radio" name="method" value="{{ k }}" {{ 'checked' if loop.first }}> {{ v }}</label>
+    {% endfor %}
+  </div>
+
+  <div class="pay-panel" data-panel="qris">
+    <img class="qr" src="{{ qr }}" alt="QR pembayaran pesanan {{ order.id }}">
+    <p class="muted">Scan dengan aplikasi mobile banking atau e-wallet apa pun.</p>
+  </div>
+
+  <div class="pay-panel" data-panel="transfer">
+    <p class="muted">Pilih bank tujuan transfer:</p>
+    <div class="banks">
+      {% for k, b in banks.items() %}
+      <label class="bank">
+        <input type="radio" name="bank" value="{{ k }}" data-no="{{ b[1] }}" data-name="{{ b[2] }}" {{ 'checked' if loop.first }}>
+        <img src="{{ url_for('static', filename='img/bank-' ~ k ~ '.svg') }}" alt="{{ b[0] }}">
+      </label>
+      {% endfor %}
+    </div>
+    <div class="rekening">
+      <span class="muted">Nomor rekening</span>
+      <strong id="rek-no"></strong>
+      <span id="rek-name" class="muted"></span>
+    </div>
+  </div>
+
+  <div class="pay-panel" data-panel="ewallet"><p class="muted">Bayar ke 0812-0000-0000 (GoPay/OVO/DANA).</p></div>
+  <div class="pay-panel" data-panel="cod"><p class="muted">Siapkan uang pas saat kurir tiba.</p></div>
+
+  <div class="row total"><span class="grow">Total bayar</span><strong>{{ order.total|rp }}</strong></div>
+  <button class="btn">Saya sudah bayar</button>
+</form>
+{% endblock %}

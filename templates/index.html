@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Kaos yang awet<br>dipakai tiap hari.</h1>
+  <p>Cotton combed, jahitan rapi, harga jujur. Masuk dulu, pilih ukuran, bayar dalam tiga langkah.</p>
+</section>
+<section class="grid">
+  {% for p in products %}
+  <article class="card">
+    <div class="shirt" style="--warna: {{ p.color }}"></div>
+    <h3>{{ p.name }}</h3>
+    <p class="muted">{{ p.description }}</p>
+    <strong>{{ p.price|rp }}</strong>
+    <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">
+      <div class="sizes">
+        {% for s in ['S','M','L','XL'] %}
+        <label><input type="radio" name="size" value="{{ s }}" {{ 'checked' if s == 'M' }}><span>{{ s }}</span></label>
+        {% endfor %}
+      </div>
+      <button class="btn">Tambah ke keranjang</button>
+    </form>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

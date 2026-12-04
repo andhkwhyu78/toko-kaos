@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="panel narrow" method="post">
+  <h2>{{ 'Buat akun' if mode == 'register' else 'Masuk' }}</h2>
+  {% if mode == 'register' %}<label>Nama lengkap<input name="name" required></label>{% endif %}
+  <label>Email<input type="email" name="email" required></label>
+  <label>Kata sandi<input type="password" name="password" minlength="6" required></label>
+  <button class="btn">{{ 'Buat akun' if mode == 'register' else 'Masuk' }}</button>
+  <p class="muted">
+    {% if mode == 'register' %}Sudah punya akun? <a href="{{ url_for('login') }}">Masuk</a>
+    {% else %}Belum punya akun? <a href="{{ url_for('register') }}">Daftar</a>{% endif %}
+  </p>
+</form>
+{% endblock %}

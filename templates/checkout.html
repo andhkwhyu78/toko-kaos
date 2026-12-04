@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pengiriman</h2>
+<form class="panel" method="post" id="ship-form" data-subtotal="{{ total }}">
+  <label>Nama penerima<input name="recipient" required></label>
+  <label>No. HP<input name="phone" inputmode="tel" required></label>
+  <label>Alamat lengkap<textarea name="address" rows="3" required></textarea></label>
+  <div class="two">
+    <label>Kota<input name="city" required></label>
+    <label>Kode pos<input name="postal_code" inputmode="numeric" required></label>
+  </div>
+  <label>Kurir
+    <select name="courier" id="courier">
+      {% for n, c in couriers.items() %}<option value="{{ n }}" data-cost="{{ c }}">{{ n }} ({{ c|rp }})</option>{% endfor %}
+    </select>
+  </label>
+  <div class="row"><span class="grow">Barang</span><span>{{ total|rp }}</span></div>
+  <div class="row"><span class="grow">Ongkir</span><span id="ship-cost">-</span></div>
+  <div class="row total"><span class="grow">Total</span><strong id="grand">-</strong></div>
+  <button class="btn">Lanjut ke pembayaran</button>
+</form>
+{% endblock %}

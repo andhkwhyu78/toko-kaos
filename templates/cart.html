@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Keranjang</h2>
+{% if items %}
+<div class="panel">
+  {% for i in items %}
+  <div class="row">
+    <div class="shirt mini" style="--warna: {{ i.color }}"></div>
+    <div class="grow"><strong>{{ i.name }}</strong><br><span class="muted">Ukuran {{ i.size }} · {{ i.qty }} pcs</span></div>
+    <span>{{ i.subtotal|rp }}</span>
+    <a href="{{ url_for('cart_remove', key=i.key) }}">Hapus</a>
+  </div>
+  {% endfor %}
+  <div class="row total"><span class="grow">Subtotal</span><strong>{{ total|rp }}</strong></div>
+  <a class="btn" href="{{ url_for('checkout') }}">Isi alamat pengiriman</a>
+</div>
+{% else %}
+<p class="muted">Keranjang masih kosong. <a href="{{ url_for('index') }}">Pilih kaos</a></p>
+{% endif %}
+{% endblock %}

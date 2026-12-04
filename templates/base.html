@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Benang Kaos{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="{{ url_for('index') }}">Benang Kaos</a>
+  <nav>
+    {% if session.user_id %}
+      <span>Halo, {{ session.user_name }}</span>
+      <a href="{{ url_for('cart') }}">Keranjang</a>
+      <a href="{{ url_for('logout') }}">Keluar</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Masuk</a>
+      <a class="btn small" href="{{ url_for('register') }}">Daftar</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
